@@ -52,5 +52,15 @@ Cota ~10 URLs/dia em "Inspeção de URL → Solicitar indexação". Priorizar: h
 | /tumores-ginecologicos/sangramento-apos-menopausa | ⬜ pendente |
 | /tratamentos/quimioterapia-como-funciona | ⬜ pendente |
 | /jornada-da-paciente/primeira-consulta-com-oncologista | ⬜ pendente |
+| /cancer-de-mama/recebi-o-diagnostico-de-cancer-de-mama-primeiros-passos | ⬜ pendente |
+| /cancer-de-mama/tipos-e-subtipos-de-cancer-de-mama | ⬜ pendente |
+| /cancer-de-mama/cancer-de-mama-tem-cura | ⬜ pendente |
+| /tumores-ginecologicos/hpv-e-cancer-do-colo-do-utero | ⬜ pendente |
+| /tumores-ginecologicos/cisto-no-ovario-pode-ser-cancer | ⬜ pendente |
+| /tratamentos/hormonioterapia-no-cancer-de-mama | ⬜ pendente |
+| /tratamentos/imunoterapia-como-funciona | ⬜ pendente |
+| /jornada-da-paciente/segunda-opiniao-oncologica-quando-e-como-pedir | ⬜ pendente |
+| /jornada-da-paciente/plano-de-saude-negou-tratamento-o-que-fazer | ⬜ pendente |
+| /jornada-da-paciente/preservacao-da-fertilidade-antes-do-tratamento | ⬜ pendente |
 
 Legenda: ✅ solicitada · 🔵 indexada · ⬜ pendente
