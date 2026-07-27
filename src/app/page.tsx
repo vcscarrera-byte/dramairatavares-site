@@ -1,9 +1,13 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
+import { SITE_URL } from "@/lib/constants";
 import {
   ArrowRight,
+  MessageCircle,
   Phone,
   MapPin,
-  Heart,
+  Ribbon,
   Shield,
   Activity,
   ClipboardList,
@@ -13,330 +17,166 @@ import {
 import { CONTACT, LOCATIONS, AREAS } from "@/lib/data";
 
 const ICON_MAP: Record<string, React.ReactNode> = {
-  heart: <Heart size={24} />,
-  shield: <Shield size={24} />,
-  activity: <Activity size={24} />,
-  clipboard: <ClipboardList size={24} />,
-  eye: <Eye size={24} />,
-  search: <Search size={24} />,
+  heart: <Ribbon size={28} strokeWidth={1.5} />,
+  shield: <Shield size={22} strokeWidth={1.5} />,
+  activity: <Activity size={22} strokeWidth={1.5} />,
+  clipboard: <ClipboardList size={22} strokeWidth={1.5} />,
+  eye: <Eye size={22} strokeWidth={1.5} />,
+  search: <Search size={22} strokeWidth={1.5} />,
 };
+
+export const metadata: Metadata = {
+  alternates: { canonical: SITE_URL },
+};
+
+const CREDENTIALS = [
+  { label: "Fellowship", value: "Universidade de Miami · Sylvester" },
+  { label: "Pós-graduação", value: "Harvard Medical School" },
+  { label: "Membro", value: "SBOC · ASCO · ESMO" },
+];
 
 export default function Home() {
   return (
     <>
       {/* HERO */}
-      <section className="relative min-h-[100vh] flex items-center overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-cream via-cream-dark/40 to-blush-light/30" />
-        <div className="absolute top-20 -right-32 w-[600px] h-[600px] bg-sage/5 organic-blob" />
-        <div className="absolute -bottom-20 -left-20 w-[400px] h-[400px] bg-blush/8 organic-blob-alt" />
-        <div className="absolute top-1/3 left-1/4 w-2 h-2 bg-sage/30 rounded-full" />
-        <div className="absolute top-1/4 right-1/3 w-3 h-3 bg-blush/20 rounded-full" />
-        <div className="absolute bottom-1/3 right-1/4 w-1.5 h-1.5 bg-sage/20 rounded-full" />
-
-        <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10 pt-32 pb-20">
-          <div className="max-w-3xl">
-            <div className="animate-fade-up">
-              <span className="inline-block text-xs tracking-[0.3em] uppercase text-sage font-semibold mb-6 bg-sage/8 px-4 py-1.5 rounded-full">
-                Oncologia Clínica — Salvador/BA
+      <section className="relative pt-28 lg:pt-40 pb-16 lg:pb-24 overflow-hidden">
+        <div className="mx-auto max-w-[1200px] px-5 lg:px-16">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            <div className="flex flex-col items-center lg:items-start text-center lg:text-left">
+              <span className="animate-fade-up label-caps text-bronze-mid tracking-[0.3em]">
+                Oncologia Clínica · Salvador, Bahia
               </span>
-            </div>
 
-            <h1 className="animate-fade-up delay-100 font-heading text-5xl sm:text-6xl lg:text-7xl font-semibold text-charcoal leading-[1.08] tracking-tight">
-              Dra. Maíra
-              <br />
-              <span className="text-sage">Tavares</span>
-            </h1>
+              <h1 className="animate-fade-up delay-100 mt-6 font-light text-[40px] leading-[1.12] lg:text-[52px] tracking-[0.04em] text-bronze">
+                Cuidado oncológico{" "}
+                <span className="italic inline-block">dedicado à mulher</span>
+              </h1>
 
-            <p className="animate-fade-up delay-200 mt-6 text-lg sm:text-xl text-charcoal-light leading-relaxed max-w-xl">
-              Médica oncologista especializada no diagnóstico e tratamento do{" "}
-              <strong className="text-charcoal font-medium">
-                câncer de mama e tumores femininos
-              </strong>
-              , acolhendo e respeitando as dores e medos de cada paciente.
-            </p>
-
-            <div className="animate-fade-up delay-300 mt-10 flex flex-col sm:flex-row gap-4">
-              <Link
-                href="/contato"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-sage text-white font-medium rounded-full hover:bg-sage-dark transition-all duration-300 shadow-[0_4px_20px_rgba(91,123,106,0.3)] hover:shadow-[0_6px_28px_rgba(91,123,106,0.4)]"
-              >
-                Agende sua Consulta
-                <ArrowRight size={18} />
-              </Link>
-              <Link
-                href="/sobre-mim"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/70 text-charcoal font-medium rounded-full hover:bg-white transition-all duration-300 border border-cream-dark"
-              >
-                Conheça a Dra. Maíra
-              </Link>
-            </div>
-
-            <div className="animate-fade-up delay-400 mt-12 flex items-center gap-6 text-sm text-charcoal-light">
-              <span className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-sage" />
-                {CONTACT.crm}
-              </span>
-              <span className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-blush" />
-                {CONTACT.rqe}
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <div className="absolute bottom-0 left-0 right-0">
-          <svg
-            viewBox="0 0 1440 100"
-            fill="none"
-            className="w-full h-auto"
-            preserveAspectRatio="none"
-          >
-            <path
-              d="M0 60 C360 20 720 90 1080 40 C1260 15 1380 50 1440 60 V100 H0Z"
-              fill="var(--color-white)"
-            />
-          </svg>
-        </div>
-      </section>
-
-      {/* ÁREAS DE ATUAÇÃO */}
-      <section className="relative bg-white py-20 lg:py-28">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <div className="text-center mb-14">
-            <span className="text-xs tracking-[0.3em] uppercase text-sage font-semibold">
-              Áreas de Interesse
-            </span>
-            <h2 className="font-heading text-4xl lg:text-5xl font-semibold text-charcoal mt-3">
-              Cânceres de Mama e<br className="hidden sm:block" /> Ginecológicos
-            </h2>
-            <div className="mx-auto mt-4 w-16 h-0.5 bg-gradient-to-r from-blush to-sage-light rounded-full" />
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {AREAS.map((area) => (
-              <Link
-                key={area.slug}
-                href={`/areas-de-interesse/${area.slug}`}
-                className="group relative p-8 rounded-2xl bg-cream/50 border border-cream-dark/50 hover:bg-white hover:shadow-[0_8px_40px_rgba(91,123,106,0.08)] hover:border-sage/20 transition-all duration-500"
-              >
-                <div className="w-12 h-12 rounded-xl bg-sage/10 text-sage flex items-center justify-center mb-5 group-hover:bg-sage group-hover:text-white transition-all duration-400">
-                  {ICON_MAP[area.icon]}
-                </div>
-                <h3 className="font-heading text-2xl font-semibold text-charcoal mb-3">
-                  {area.title}
-                </h3>
-                <p className="text-sm text-charcoal-light leading-relaxed">
-                  {area.shortDescription}
-                </p>
-                <div className="mt-5 flex items-center gap-1.5 text-sm font-medium text-sage opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  Saiba mais <ArrowRight size={14} />
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* QUEM SOU */}
-      <section className="relative py-20 lg:py-28 overflow-hidden">
-        <div className="absolute -top-40 -left-40 w-[500px] h-[500px] bg-sage/4 organic-blob-alt" />
-        <div className="absolute -bottom-20 -right-20 w-[300px] h-[300px] bg-blush/6 organic-blob" />
-
-        <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-            <div className="relative">
-              <div className="relative aspect-[4/5] rounded-3xl overflow-hidden bg-gradient-to-br from-sage/10 via-blush-light/30 to-cream-dark">
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="text-center p-10">
-                    <div className="w-32 h-32 mx-auto rounded-full bg-sage/15 flex items-center justify-center mb-6">
-                      <span className="font-heading text-5xl text-sage font-semibold">
-                        MT
-                      </span>
-                    </div>
-                    <p className="font-heading text-2xl text-sage-dark font-medium">
-                      Dra. Maíra Tavares
-                    </p>
-                    <p className="text-sm text-charcoal-light mt-1">
-                      Oncologista Clínica
-                    </p>
-                  </div>
-                </div>
-                <div className="absolute top-6 left-6 w-12 h-12 border-t-2 border-l-2 border-sage/20 rounded-tl-xl" />
-                <div className="absolute bottom-6 right-6 w-12 h-12 border-b-2 border-r-2 border-blush/30 rounded-br-xl" />
-              </div>
-              <div className="absolute -bottom-4 -right-4 lg:right-8 bg-white shadow-[0_4px_24px_rgba(0,0,0,0.08)] rounded-2xl px-6 py-4">
-                <p className="text-xs text-charcoal-light uppercase tracking-wider">
-                  Fellowship
-                </p>
-                <p className="font-heading text-lg font-semibold text-charcoal mt-0.5">
-                  Univ. de Miami
-                </p>
-                <p className="text-xs text-sage">Silvester Cancer Center</p>
-              </div>
-            </div>
-
-            <div>
-              <span className="text-xs tracking-[0.3em] uppercase text-sage font-semibold">
-                Quem Sou
-              </span>
-              <h2 className="font-heading text-4xl lg:text-5xl font-semibold text-charcoal mt-3 leading-tight">
-                Ciência, otimismo
-                <br />e acolhimento
-              </h2>
-              <div className="mt-4 w-16 h-0.5 bg-gradient-to-r from-blush to-sage-light rounded-full" />
-
-              <p className="mt-8 text-charcoal-light leading-relaxed">
-                Médica oncologista especializada no diagnóstico e tratamento do
-                câncer de mama e tumores femininos, acolhendo e respeitando as
-                dores e medos de cada paciente, promovendo otimismo e caminhos
-                seguros, em busca da melhor resposta ao tratamento e da qualidade
-                de vida.
+              <p className="animate-fade-up delay-200 mt-6 text-base lg:text-lg text-stone leading-relaxed max-w-md">
+                Câncer de mama e tumores ginecológicos, do diagnóstico ao
+                seguimento — com ciência, otimismo e o tempo que a sua história
+                merece.
               </p>
 
-              <blockquote className="mt-8 pl-5 border-l-2 border-blush italic text-charcoal/80 font-heading text-xl leading-relaxed">
-                &ldquo;Para mim, foi muito natural escolher a medicina como
-                profissão. Desde que entrei na faculdade, sabia que queria ser
-                oncologista e tratar o câncer com toda minha força!&rdquo;
-              </blockquote>
-
-              <Link
-                href="/sobre-mim"
-                className="mt-10 inline-flex items-center gap-2 px-7 py-3.5 bg-sage text-white font-medium rounded-full hover:bg-sage-dark transition-all duration-300 shadow-[0_4px_20px_rgba(91,123,106,0.25)]"
-              >
-                Saiba mais sobre mim
-                <ArrowRight size={16} />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* MISSÃO */}
-      <section className="relative bg-sage-dark py-20 lg:py-24 overflow-hidden">
-        <div className="absolute inset-0 opacity-5">
-          <div className="absolute top-10 left-10 w-40 h-40 border border-white rounded-full" />
-          <div className="absolute bottom-10 right-10 w-60 h-60 border border-white rounded-full" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 border border-white rounded-full" />
-        </div>
-
-        <div className="relative z-10 mx-auto max-w-4xl px-6 lg:px-10 text-center">
-          <span className="text-xs tracking-[0.3em] uppercase text-blush-light font-semibold">
-            Missão
-          </span>
-          <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-semibold text-white mt-4 leading-tight">
-            Cuidado e empatia além da medicina
-          </h2>
-          <p className="mt-6 text-white/70 text-lg leading-relaxed max-w-2xl mx-auto">
-            No diagnóstico e tratamento do câncer de mama e tumores femininos,
-            acolhendo e respeitando as dores e medos de cada paciente,
-            promovendo otimismo e caminhos seguros para melhor resposta ao
-            tratamento e qualidade de vida.
-          </p>
-
-          <div className="mt-12 flex flex-wrap justify-center gap-4">
-            {[
-              "Competência",
-              "Humanização",
-              "Acolhimento",
-              "Ciência",
-              "Leveza",
-              "Otimismo",
-              "Integridade",
-            ].map((value) => (
-              <span
-                key={value}
-                className="px-5 py-2 border border-white/15 rounded-full text-sm text-white/70 hover:bg-white/10 hover:text-white transition-all duration-300"
-              >
-                {value}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* AGENDAMENTO & LOCAIS */}
-      <section className="py-20 lg:py-28 bg-white">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
-            <div>
-              <span className="text-xs tracking-[0.3em] uppercase text-sage font-semibold">
-                Agendamento
-              </span>
-              <h2 className="font-heading text-4xl lg:text-5xl font-semibold text-charcoal mt-3">
-                Fale Comigo
-              </h2>
-              <div className="mt-4 w-16 h-0.5 bg-gradient-to-r from-blush to-sage-light rounded-full" />
-
-              <div className="mt-10 space-y-6">
-                <a
-                  href={CONTACT.phoneHref}
-                  className="group flex items-center gap-5 p-5 rounded-2xl bg-cream/50 border border-cream-dark/50 hover:bg-sage/5 hover:border-sage/20 transition-all duration-300"
-                >
-                  <div className="w-12 h-12 rounded-xl bg-sage/10 text-sage flex items-center justify-center group-hover:bg-sage group-hover:text-white transition-all duration-300">
-                    <Phone size={20} />
-                  </div>
-                  <div>
-                    <p className="text-xs text-charcoal-light uppercase tracking-wider">
-                      Telefone
-                    </p>
-                    <p className="font-heading text-xl font-semibold text-charcoal">
-                      {CONTACT.phone}
-                    </p>
-                  </div>
-                </a>
-
+              <div className="animate-fade-up delay-300 mt-10 flex flex-col sm:flex-row w-full sm:w-auto gap-4">
                 <a
                   href={CONTACT.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center gap-5 p-5 rounded-2xl bg-cream/50 border border-cream-dark/50 hover:bg-sage/5 hover:border-sage/20 transition-all duration-300"
+                  className="inline-flex items-center justify-center gap-2.5 px-8 py-5 rounded-full bg-bronze-metallic text-on-bronze label-caps whitespace-nowrap metallic-shadow hover:bg-bronze-soft active:scale-95 transition-all duration-300"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-[#25D366]/10 text-[#25D366] flex items-center justify-center group-hover:bg-[#25D366] group-hover:text-white transition-all duration-300">
-                    <Phone size={20} />
-                  </div>
-                  <div>
-                    <p className="text-xs text-charcoal-light uppercase tracking-wider">
-                      WhatsApp
-                    </p>
-                    <p className="font-heading text-xl font-semibold text-charcoal">
-                      {CONTACT.whatsapp}
-                    </p>
-                  </div>
+                  <MessageCircle size={14} strokeWidth={1.5} />
+                  Agendar pelo WhatsApp
                 </a>
+                <Link
+                  href="/sobre-mim"
+                  className="hidden sm:inline-flex items-center justify-center gap-2.5 px-8 py-5 rounded-full border border-bronze-metallic text-bronze label-caps whitespace-nowrap hover:bg-bronze-tint/30 active:scale-95 transition-all duration-300"
+                >
+                  Conheça a Dra. Maíra
+                </Link>
               </div>
+
+              <p className="animate-fade-up delay-400 hidden lg:block mt-8 text-[11px] tracking-[0.15em] text-stone">
+                {CONTACT.crm} · {CONTACT.rqe}
+              </p>
             </div>
 
-            <div>
-              <span className="text-xs tracking-[0.3em] uppercase text-sage font-semibold">
-                Locais de Atendimento
-              </span>
-              <h2 className="font-heading text-4xl lg:text-5xl font-semibold text-charcoal mt-3">
-                Onde Atendo
-              </h2>
-              <div className="mt-4 w-16 h-0.5 bg-gradient-to-r from-blush to-sage-light rounded-full" />
+            <div className="animate-fade-up delay-200 relative aspect-[4/5] max-w-md w-full mx-auto rounded-3xl overflow-hidden metallic-shadow-lg animate-float bg-gradient-to-br from-container-low via-bronze-tint/40 to-bronze-soft/30">
+              <Image
+                src="/images/maira-profissional.jpg"
+                alt="Dra. Maíra Tavares, oncologista clínica, em retrato profissional de jaleco branco"
+                fill
+                priority
+                sizes="(min-width: 1024px) 448px, 100vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-surface/25 to-transparent pointer-events-none" />
+            </div>
+          </div>
+        </div>
+      </section>
 
-              <div className="mt-10 space-y-6">
-                {LOCATIONS.map((loc) => (
+      {/* CREDENCIAIS */}
+      <section className="border-y border-outline-soft/40 bg-container-low">
+        <div className="mx-auto max-w-[1200px] px-5 lg:px-16 py-8">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
+            {CREDENTIALS.map((c) => (
+              <div
+                key={c.label}
+                className="flex items-baseline sm:flex-col lg:flex-row gap-2 lg:gap-3 justify-center text-center sm:text-left"
+              >
+                <span className="label-caps text-[10px] text-bronze-mid shrink-0">
+                  {c.label}
+                </span>
+                <span className="text-sm text-ink-soft">{c.value}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* BIO */}
+      <section className="py-20 lg:py-28">
+        <div className="mx-auto max-w-[1200px] px-5 lg:px-16">
+          <div className="bg-container-low rounded-[40px] p-8 lg:p-16">
+            <div className="grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-16">
+              <div className="lg:col-span-3">
+                <h2 className="flex items-center gap-4 text-2xl lg:text-[32px] font-normal tracking-[0.03em] text-bronze">
+                  <span className="w-12 h-px bg-bronze shrink-0" aria-hidden />
+                  Dra. Maíra Tavares
+                </h2>
+                <p className="mt-8 text-base text-ink-soft leading-relaxed">
+                  Médica oncologista especializada no diagnóstico e tratamento
+                  do câncer de mama e tumores femininos, acolhendo e respeitando
+                  as dores e medos de cada paciente — promovendo otimismo e
+                  caminhos seguros, em busca da melhor resposta ao tratamento e
+                  da qualidade de vida.
+                </p>
+                <blockquote className="mt-8 text-lg lg:text-xl font-light italic leading-relaxed text-bronze-mid">
+                  &ldquo;Para mim, foi muito natural escolher a medicina como
+                  profissão. Desde que entrei na faculdade, sabia que queria ser
+                  oncologista e tratar o câncer com toda minha força.&rdquo;
+                </blockquote>
+                <Link
+                  href="/sobre-mim"
+                  className="mt-10 inline-flex items-center gap-2 label-caps text-[11px] text-bronze hover:gap-3.5 transition-all duration-300"
+                >
+                  Ler a história completa
+                  <ArrowRight size={14} strokeWidth={1.5} />
+                </Link>
+              </div>
+
+              <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4 content-center">
+                {[
+                  {
+                    kicker: "Residência",
+                    title: "Oncologia Clínica",
+                    place: "Santa Casa da Bahia — Hospital Santa Isabel",
+                  },
+                  {
+                    kicker: "Fellowship",
+                    title: "Oncologia",
+                    place: "Universidade de Miami — Sylvester Cancer Center",
+                  },
+                  {
+                    kicker: "Pós-graduação",
+                    title: "Pesquisa Clínica",
+                    place: "Harvard Medical School",
+                  },
+                ].map((item) => (
                   <div
-                    key={loc.name}
-                    className="flex items-start gap-4 p-5 rounded-2xl bg-cream/50 border border-cream-dark/50"
+                    key={item.kicker}
+                    className="bg-surface rounded-2xl p-6 metallic-shadow"
                   >
-                    <div className="w-10 h-10 rounded-lg bg-blush/10 text-blush flex items-center justify-center shrink-0 mt-0.5">
-                      <MapPin size={18} />
-                    </div>
-                    <div>
-                      <p className="font-heading text-lg font-semibold text-charcoal">
-                        {loc.name}
-                      </p>
-                      {loc.detail && (
-                        <p className="text-xs text-charcoal-light mt-0.5">
-                          {loc.detail}
-                        </p>
-                      )}
-                      <p className="text-sm text-charcoal-light mt-1">
-                        {loc.address}, {loc.city}
-                      </p>
-                    </div>
+                    <p className="label-caps text-[9px] text-bronze-mid">
+                      {item.kicker}
+                    </p>
+                    <p className="mt-2.5 text-sm font-medium text-ink">
+                      {item.title}
+                    </p>
+                    <p className="mt-1 text-sm text-stone leading-relaxed">
+                      {item.place}
+                    </p>
                   </div>
                 ))}
               </div>
@@ -345,37 +185,183 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CTA FINAL */}
-      <section className="relative py-20 lg:py-24 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-blush-light/40 via-cream to-sage/5" />
-        <div className="absolute top-10 right-10 w-40 h-40 bg-sage/5 organic-blob" />
+      {/* ÁREAS DE ATUAÇÃO */}
+      <section className="pb-20 lg:pb-28">
+        <div className="mx-auto max-w-[1200px] px-5 lg:px-16">
+          <div className="text-center mb-12">
+            <h2 className="text-2xl lg:text-[32px] font-normal tracking-[0.03em] text-bronze">
+              Áreas de Atuação
+            </h2>
+            <div className="w-12 h-px bg-bronze-metallic mx-auto mt-4" />
+          </div>
 
-        <div className="relative z-10 mx-auto max-w-3xl px-6 lg:px-10 text-center">
-          <h2 className="font-heading text-4xl lg:text-5xl font-semibold text-charcoal leading-tight">
-            O primeiro passo é o
-            <br />
-            <span className="text-sage">acolhimento</span>
-          </h2>
-          <p className="mt-6 text-charcoal-light text-lg max-w-xl mx-auto">
-            Agende sua consulta e receba um atendimento humanizado e
-            especializado em oncologia.
-          </p>
-          <div className="mt-10 flex flex-col sm:flex-row justify-center gap-4">
-            <a
-              href={CONTACT.whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-sage text-white font-medium rounded-full hover:bg-sage-dark transition-all duration-300 shadow-[0_4px_20px_rgba(91,123,106,0.3)]"
-            >
-              Fale pelo WhatsApp
-              <ArrowRight size={18} />
-            </a>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {/* Destaque: mama */}
             <Link
-              href="/contato"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-charcoal font-medium rounded-full hover:bg-cream-dark transition-all duration-300 border border-cream-dark"
+              href="/areas-de-interesse/cancer-de-mama"
+              className="group bg-white rounded-3xl p-8 lg:p-10 metallic-shadow flex flex-col gap-4 hover:-translate-y-1 transition-transform duration-300"
             >
-              Ver todos os contatos
+              <span className="text-bronze">{ICON_MAP.heart}</span>
+              <h3 className="text-xl font-medium tracking-[0.02em] text-bronze">
+                Câncer de Mama
+              </h3>
+              <p className="text-sm text-stone leading-relaxed">
+                O câncer mais comum entre as mulheres — e não é uma doença
+                única. Vários tipos e subtipos, cada um com características e
+                tratamentos próprios.
+              </p>
+              <span className="mt-auto inline-flex items-center gap-2 label-caps text-[10px] text-bronze-mid group-hover:gap-3.5 transition-all duration-300">
+                Saiba mais <ArrowRight size={12} strokeWidth={1.5} />
+              </span>
             </Link>
+
+            {/* Destaque invertido: colo do útero */}
+            <Link
+              href="/areas-de-interesse/cancer-do-colo-do-utero"
+              className="group bg-bronze text-white rounded-3xl p-8 lg:p-10 metallic-shadow flex flex-col gap-4 hover:-translate-y-1 transition-transform duration-300"
+            >
+              <span className="text-bronze-soft">{ICON_MAP.shield}</span>
+              <h3 className="text-xl font-medium tracking-[0.02em]">
+                Câncer do Colo do Útero
+              </h3>
+              <p className="text-sm text-bronze-tint leading-relaxed">
+                O terceiro mais comum entre as brasileiras — e considerado
+                evitável. Rastreamento e vacinação mudam essa história.
+              </p>
+              <span className="mt-auto inline-flex items-center gap-2 label-caps text-[10px] text-bronze-soft group-hover:gap-3.5 transition-all duration-300">
+                Saiba mais <ArrowRight size={12} strokeWidth={1.5} />
+              </span>
+            </Link>
+          </div>
+
+          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {AREAS.filter(
+              (a) =>
+                !["cancer-de-mama", "cancer-do-colo-do-utero"].includes(a.slug)
+            ).map((area) => (
+              <Link
+                key={area.slug}
+                href={`/areas-de-interesse/${area.slug}`}
+                className="group flex items-start gap-5 rounded-3xl bg-container-low p-6 lg:p-7 hover:bg-container transition-colors duration-300"
+              >
+                <span className="text-bronze-metallic mt-0.5 shrink-0">
+                  {ICON_MAP[area.icon]}
+                </span>
+                <span>
+                  <span className="block text-base font-medium tracking-[0.02em] text-ink group-hover:text-bronze transition-colors duration-300">
+                    {area.title}
+                  </span>
+                  <span className="mt-1.5 block text-sm text-stone leading-relaxed">
+                    {area.shortDescription}
+                  </span>
+                </span>
+              </Link>
+            ))}
+          </div>
+
+          <div className="mt-10 text-center">
+            <Link
+              href="/areas-de-interesse"
+              className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full border border-bronze-metallic text-bronze label-caps text-[11px] hover:bg-bronze-tint/30 active:scale-95 transition-all duration-300"
+            >
+              Ver todas as áreas
+              <ArrowRight size={13} strokeWidth={1.5} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* UNIDADES */}
+      <section className="bg-container py-20 lg:py-28">
+        <div className="mx-auto max-w-[1200px] px-5 lg:px-16">
+          <div className="text-center mb-12">
+            <h2 className="text-2xl lg:text-[32px] font-normal tracking-[0.03em] text-bronze">
+              Onde Atendo
+            </h2>
+            <div className="w-12 h-px bg-bronze-metallic mx-auto mt-4" />
+            <p className="mt-5 text-sm text-stone">
+              Três unidades Oncologia D&apos;Or em Salvador
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {LOCATIONS.map((loc) => (
+              <div
+                key={loc.name}
+                className="bg-surface rounded-3xl p-8 metallic-shadow flex flex-col overflow-hidden"
+              >
+                {/* FOTO: fachada/recepção da unidade — substituir por <Image> */}
+                <div className="h-36 -mx-8 -mt-8 mb-7 bg-gradient-to-br from-bronze-tint/60 via-container-low to-bronze-soft/40 flex items-end p-4">
+                  <span className="label-caps text-[9px] text-bronze-mid bg-surface/85 rounded-full px-3 py-1.5">
+                    Foto da unidade
+                  </span>
+                </div>
+                <MapPin
+                  size={22}
+                  strokeWidth={1.5}
+                  className="text-bronze-metallic"
+                />
+                <h3 className="mt-5 text-lg font-medium tracking-[0.02em] text-bronze">
+                  {loc.name}
+                </h3>
+                {loc.detail && (
+                  <p className="mt-1 text-xs text-stone">{loc.detail}</p>
+                )}
+                <p className="mt-2 text-sm text-ink-soft leading-relaxed">
+                  {loc.address}
+                  <br />
+                  {loc.city}
+                </p>
+                <a
+                  href={loc.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-6 inline-flex items-center justify-center w-full border border-bronze/40 text-bronze py-3.5 rounded-lg label-caps text-[10px] hover:bg-bronze hover:text-white active:scale-95 transition-all duration-300"
+                >
+                  Ver no mapa
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA FINAL */}
+      <section className="py-20 lg:py-28">
+        <div className="mx-auto max-w-[1200px] px-5 lg:px-16">
+          <div className="relative bg-bronze-metallic rounded-[40px] px-8 py-14 lg:py-20 text-center metallic-shadow-lg overflow-hidden">
+            <div
+              className="absolute top-0 right-0 w-40 h-40 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none"
+              aria-hidden
+            />
+            <h2 className="text-2xl lg:text-[32px] font-normal tracking-[0.03em] text-on-bronze">
+              Inicie sua jornada de cuidado
+            </h2>
+            <p className="mt-4 text-sm lg:text-base text-on-bronze max-w-md mx-auto leading-relaxed">
+              O primeiro passo é uma conversa. Agende sua consulta pelo WhatsApp
+              ou telefone.
+            </p>
+            <div className="mt-10 flex flex-col sm:flex-row justify-center gap-4">
+              <a
+                href={CONTACT.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2.5 px-8 py-5 rounded-full bg-graphite text-white label-caps hover:bg-ink active:scale-95 transition-all duration-300"
+              >
+                <MessageCircle size={14} strokeWidth={1.5} />
+                Agendar pelo WhatsApp
+              </a>
+              <a
+                href={CONTACT.phoneHref}
+                className="inline-flex items-center justify-center gap-2.5 px-8 py-5 rounded-full border border-on-bronze/40 text-on-bronze label-caps hover:bg-white/20 active:scale-95 transition-all duration-300"
+              >
+                <Phone size={14} strokeWidth={1.5} />
+                {CONTACT.phone}
+              </a>
+            </div>
+            <p className="mt-10 text-[10px] tracking-[0.2em] uppercase text-on-bronze">
+              {CONTACT.crm} · {CONTACT.rqe}
+            </p>
           </div>
         </div>
       </section>

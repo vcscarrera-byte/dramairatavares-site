@@ -1,16 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  ArrowLeft,
-  ArrowRight,
-  AlertTriangle,
-  Stethoscope,
-  Pill,
-  ShieldCheck,
-  ListChecks,
-} from "lucide-react";
-import { CANCER_DETAILS, AREAS } from "@/lib/data";
+import { ArrowLeft, ArrowRight, MessageCircle } from "lucide-react";
+import { CANCER_DETAILS, AREAS, CONTACT } from "@/lib/data";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -27,7 +19,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${detail.title} | Dra. Maíra Tavares - Oncologista`,
     description: detail.definition.slice(0, 160),
+    alternates: {
+      canonical: `https://dramairatavares.com.br/areas-de-interesse/${slug}`,
+    },
   };
+}
+
+function SectionHeading({ children }: { children: React.ReactNode }) {
+  return (
+    <h2 className="flex items-center gap-4 text-xl lg:text-2xl font-normal tracking-[0.03em] text-bronze mb-6">
+      <span className="w-8 h-px bg-bronze shrink-0" aria-hidden />
+      {children}
+    </h2>
+  );
 }
 
 export default async function CancerDetail({ params }: Props) {
@@ -42,56 +46,44 @@ export default async function CancerDetail({ params }: Props) {
 
   return (
     <>
-      {/* ═══════ HERO ═══════ */}
-      <section className="relative pt-32 pb-16 lg:pt-40 lg:pb-24 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-cream via-cream-dark/30 to-sage/5" />
-        <div className="absolute -bottom-20 -right-20 w-[400px] h-[400px] bg-sage/5 organic-blob" />
-
-        <div className="relative z-10 mx-auto max-w-4xl px-6 lg:px-10">
+      {/* HERO */}
+      <section className="pt-28 lg:pt-40 pb-12 lg:pb-16">
+        <div className="mx-auto max-w-[1200px] px-5 lg:px-16"><div className="max-w-3xl">
           <Link
             href="/areas-de-interesse"
-            className="inline-flex items-center gap-2 text-sm text-sage hover:text-sage-dark transition-colors mb-8"
+            className="inline-flex items-center gap-2 label-caps text-[10px] text-bronze-mid hover:text-bronze transition-colors mb-8"
           >
-            <ArrowLeft size={16} />
-            Áreas de Interesse
+            <ArrowLeft size={13} strokeWidth={1.5} />
+            Áreas de Atuação
           </Link>
 
-          <h1 className="font-heading text-5xl lg:text-6xl font-semibold text-charcoal leading-tight">
+          <h1 className="font-light text-[36px] leading-[1.15] lg:text-[46px] tracking-[0.04em] text-bronze">
             {detail.title}
           </h1>
-          <div className="mt-4 w-20 h-0.5 bg-gradient-to-r from-blush to-sage-light rounded-full" />
-        </div>
+          <div className="w-12 h-px bg-bronze-metallic mt-6" />
+        </div></div>
       </section>
 
-      {/* ═══════ CONTENT ═══════ */}
-      <section className="bg-white py-16 lg:py-24">
-        <div className="mx-auto max-w-4xl px-6 lg:px-10 space-y-16">
-          {/* Definition */}
-          <div>
-            <p className="text-lg text-charcoal-light leading-relaxed">
-              {detail.definition}
-            </p>
-          </div>
+      {/* CONTEÚDO */}
+      <section className="pb-16 lg:pb-24">
+        <div className="mx-auto max-w-[1200px] px-5 lg:px-16"><div className="max-w-3xl space-y-14 lg:space-y-16">
+          <p className="text-lg text-ink-soft leading-relaxed">
+            {detail.definition}
+          </p>
 
-          {/* Types */}
           {detail.types && detail.types.length > 0 && (
             <div>
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 rounded-lg bg-sage/10 text-sage flex items-center justify-center">
-                  <ListChecks size={20} />
-                </div>
-                <h2 className="font-heading text-3xl font-semibold text-charcoal">
-                  Tipos
-                </h2>
-              </div>
+              <SectionHeading>Tipos</SectionHeading>
               <div className="space-y-3">
                 {detail.types.map((t) => (
                   <div
                     key={t.name}
-                    className="p-5 rounded-xl bg-cream/50 border border-cream-dark/50"
+                    className="p-5 lg:p-6 rounded-2xl bg-container-low"
                   >
-                    <p className="font-medium text-charcoal">{t.name}</p>
-                    <p className="text-sm text-charcoal-light mt-1">
+                    <p className="font-medium text-ink tracking-[0.01em]">
+                      {t.name}
+                    </p>
+                    <p className="text-sm text-stone mt-1 leading-relaxed">
                       {t.description}
                     </p>
                   </div>
@@ -100,24 +92,19 @@ export default async function CancerDetail({ params }: Props) {
             </div>
           )}
 
-          {/* Risk Factors */}
           {detail.riskFactors && detail.riskFactors.length > 0 && (
             <div>
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 rounded-lg bg-blush/10 text-blush-dark flex items-center justify-center">
-                  <AlertTriangle size={20} />
-                </div>
-                <h2 className="font-heading text-3xl font-semibold text-charcoal">
-                  Fatores de Risco
-                </h2>
-              </div>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <SectionHeading>Fatores de Risco</SectionHeading>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3">
                 {detail.riskFactors.map((f) => (
                   <li
                     key={f}
-                    className="flex items-start gap-3 text-sm text-charcoal-light"
+                    className="flex items-start gap-3 text-sm text-ink-soft leading-relaxed"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-blush mt-2 shrink-0" />
+                    <span
+                      className="w-1.5 h-1.5 rounded-full bg-bronze-metallic mt-2 shrink-0"
+                      aria-hidden
+                    />
                     {f}
                   </li>
                 ))}
@@ -125,24 +112,19 @@ export default async function CancerDetail({ params }: Props) {
             </div>
           )}
 
-          {/* Symptoms */}
           {detail.symptoms && detail.symptoms.length > 0 && (
             <div>
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 rounded-lg bg-sage/10 text-sage flex items-center justify-center">
-                  <Stethoscope size={20} />
-                </div>
-                <h2 className="font-heading text-3xl font-semibold text-charcoal">
-                  Sinais e Sintomas
-                </h2>
-              </div>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <SectionHeading>Sinais e Sintomas</SectionHeading>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3">
                 {detail.symptoms.map((s) => (
                   <li
                     key={s}
-                    className="flex items-start gap-3 text-sm text-charcoal-light"
+                    className="flex items-start gap-3 text-sm text-ink-soft leading-relaxed"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-sage mt-2 shrink-0" />
+                    <span
+                      className="w-1.5 h-1.5 rounded-full bg-bronze-metallic mt-2 shrink-0"
+                      aria-hidden
+                    />
                     {s}
                   </li>
                 ))}
@@ -150,24 +132,19 @@ export default async function CancerDetail({ params }: Props) {
             </div>
           )}
 
-          {/* Diagnosis */}
           {detail.diagnosis && detail.diagnosis.length > 0 && (
             <div>
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 rounded-lg bg-sage/10 text-sage flex items-center justify-center">
-                  <Stethoscope size={20} />
-                </div>
-                <h2 className="font-heading text-3xl font-semibold text-charcoal">
-                  Diagnóstico
-                </h2>
-              </div>
+              <SectionHeading>Diagnóstico</SectionHeading>
               <ul className="space-y-3">
                 {detail.diagnosis.map((d) => (
                   <li
                     key={d}
-                    className="flex items-start gap-3 text-sm text-charcoal-light"
+                    className="flex items-start gap-3 text-sm text-ink-soft leading-relaxed"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-sage mt-2 shrink-0" />
+                    <span
+                      className="w-1.5 h-1.5 rounded-full bg-bronze-metallic mt-2 shrink-0"
+                      aria-hidden
+                    />
                     {d}
                   </li>
                 ))}
@@ -175,22 +152,14 @@ export default async function CancerDetail({ params }: Props) {
             </div>
           )}
 
-          {/* Treatments */}
           {detail.treatments && detail.treatments.length > 0 && (
             <div>
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 rounded-lg bg-sage/10 text-sage flex items-center justify-center">
-                  <Pill size={20} />
-                </div>
-                <h2 className="font-heading text-3xl font-semibold text-charcoal">
-                  Tratamentos
-                </h2>
-              </div>
+              <SectionHeading>Tratamentos</SectionHeading>
               <div className="flex flex-wrap gap-3">
                 {detail.treatments.map((t) => (
                   <span
                     key={t}
-                    className="px-4 py-2 bg-sage/8 rounded-full text-sm text-sage-dark font-medium"
+                    className="px-4 py-2 bg-bronze-tint/60 text-on-bronze-tint rounded-full text-sm"
                   >
                     {t}
                   </span>
@@ -199,43 +168,38 @@ export default async function CancerDetail({ params }: Props) {
             </div>
           )}
 
-          {/* Prevention */}
           {detail.prevention && detail.prevention.length > 0 && (
             <div>
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 rounded-lg bg-sage/10 text-sage flex items-center justify-center">
-                  <ShieldCheck size={20} />
-                </div>
-                <h2 className="font-heading text-3xl font-semibold text-charcoal">
-                  Prevenção
-                </h2>
-              </div>
+              <SectionHeading>Prevenção</SectionHeading>
               <ul className="space-y-3">
                 {detail.prevention.map((p) => (
                   <li
                     key={p}
-                    className="flex items-start gap-3 text-sm text-charcoal-light"
+                    className="flex items-start gap-3 text-sm text-ink-soft leading-relaxed"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-sage mt-2 shrink-0" />
+                    <span
+                      className="w-1.5 h-1.5 rounded-full bg-bronze-metallic mt-2 shrink-0"
+                      aria-hidden
+                    />
                     {p}
                   </li>
                 ))}
               </ul>
             </div>
           )}
-        </div>
+        </div></div>
       </section>
 
-      {/* ═══════ NAVIGATION ═══════ */}
-      <section className="py-12 border-t border-cream-dark">
-        <div className="mx-auto max-w-4xl px-6 lg:px-10 flex justify-between items-center">
+      {/* NAVEGAÇÃO ENTRE ÁREAS */}
+      <section className="py-10 border-t border-outline-soft/40">
+        <div className="mx-auto max-w-[1200px] px-5 lg:px-16"><div className="max-w-3xl flex justify-between items-center gap-4">
           {prevArea ? (
             <Link
               href={`/areas-de-interesse/${prevArea.slug}`}
-              className="flex items-center gap-2 text-sm text-sage hover:text-sage-dark transition-colors"
+              className="flex items-center gap-2 text-sm text-bronze-mid hover:text-bronze transition-colors"
             >
-              <ArrowLeft size={16} />
-              {prevArea.title}
+              <ArrowLeft size={15} strokeWidth={1.5} />
+              <span className="line-clamp-1">{prevArea.title}</span>
             </Link>
           ) : (
             <span />
@@ -243,33 +207,37 @@ export default async function CancerDetail({ params }: Props) {
           {nextArea ? (
             <Link
               href={`/areas-de-interesse/${nextArea.slug}`}
-              className="flex items-center gap-2 text-sm text-sage hover:text-sage-dark transition-colors"
+              className="flex items-center gap-2 text-sm text-bronze-mid hover:text-bronze transition-colors text-right"
             >
-              {nextArea.title}
-              <ArrowRight size={16} />
+              <span className="line-clamp-1">{nextArea.title}</span>
+              <ArrowRight size={15} strokeWidth={1.5} />
             </Link>
           ) : (
             <span />
           )}
-        </div>
+        </div></div>
       </section>
 
-      {/* ═══════ CTA ═══════ */}
-      <section className="py-16 bg-sage-dark text-center">
-        <div className="mx-auto max-w-2xl px-6">
-          <h2 className="font-heading text-3xl font-semibold text-white">
-            Tem dúvidas? Agende uma consulta
-          </h2>
-          <p className="mt-4 text-white/70">
-            Cada caso é único. Conte com uma avaliação personalizada.
-          </p>
-          <Link
-            href="/contato"
-            className="mt-8 inline-flex items-center gap-2 px-8 py-4 bg-white text-sage-dark font-medium rounded-full hover:bg-cream transition-all duration-300"
-          >
-            Fale Comigo
-            <ArrowRight size={18} />
-          </Link>
+      {/* CTA */}
+      <section className="pb-20 lg:pb-24">
+        <div className="mx-auto max-w-[1200px] px-5 lg:px-16">
+          <div className="bg-bronze-metallic rounded-[40px] px-8 py-12 lg:py-16 text-center metallic-shadow-lg">
+            <h2 className="text-2xl lg:text-[28px] font-normal tracking-[0.03em] text-on-bronze">
+              Tem dúvidas? Vamos conversar
+            </h2>
+            <p className="mt-3 text-sm lg:text-base text-on-bronze max-w-md mx-auto leading-relaxed">
+              Cada caso é único. Conte com uma avaliação personalizada.
+            </p>
+            <a
+              href={CONTACT.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex items-center justify-center gap-2.5 px-8 py-5 rounded-full bg-graphite text-white label-caps hover:bg-ink active:scale-95 transition-all duration-300"
+            >
+              <MessageCircle size={14} strokeWidth={1.5} />
+              Agendar pelo WhatsApp
+            </a>
+          </div>
         </div>
       </section>
     </>

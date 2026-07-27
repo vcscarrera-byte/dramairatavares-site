@@ -1,131 +1,164 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { Menu, X, MessageCircle } from "lucide-react";
+import { CONTACT } from "@/lib/data";
 
 const NAV_ITEMS = [
-  { href: "/", label: "Home" },
-  { href: "/sobre-mim", label: "Sobre Mim" },
-  { href: "/areas-de-interesse", label: "Áreas de Interesse" },
+  { href: "/", label: "Início" },
+  { href: "/sobre-mim", label: "Sobre" },
+  { href: "/areas-de-interesse", label: "Áreas de Atuação" },
   { href: "/pacientes", label: "Pacientes" },
+  { href: "/artigos", label: "Artigos" },
   { href: "/contato", label: "Contato" },
 ];
 
+// Hubs e artigos vivem em rotas de topo (/cancer-de-mama/...) — acendem "Artigos".
+const ARTICLE_PREFIXES = [
+  "/artigos",
+  "/cancer-de-mama",
+  "/tumores-ginecologicos",
+  "/tratamentos",
+  "/jornada-da-paciente",
+];
+
 export default function Header() {
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     setMobileOpen(false);
   }, [pathname]);
 
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
+
+  const isActive = (href: string) => {
+    if (href === "/artigos") {
+      return ARTICLE_PREFIXES.some((prefix) => pathname.startsWith(prefix));
+    }
+    return pathname === href || (href !== "/" && pathname.startsWith(href));
+  };
+
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? "bg-white/95 backdrop-blur-md shadow-[0_1px_20px_rgba(0,0,0,0.06)]"
-          : "bg-transparent"
-      }`}
-    >
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="flex items-center justify-between h-20 lg:h-24">
-          {/* Logo */}
-          <Link href="/" className="group flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-sage flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-              <span className="font-heading text-white text-lg font-semibold">
-                M
-              </span>
-            </div>
-            <div className="flex flex-col">
-              <span className="font-heading text-xl lg:text-2xl font-semibold text-charcoal tracking-tight leading-tight">
-                Dra. Maíra Tavares
-              </span>
-              <span className="text-[11px] tracking-[0.2em] uppercase text-sage font-medium">
-                Oncologista
-              </span>
-            </div>
+    <header className="fixed top-0 left-0 right-0 z-50 glass shadow-[0_10px_30px_rgba(91,66,31,0.05)]">
+      <div className="mx-auto max-w-[1200px] px-5 lg:px-16">
+        <div className="flex items-center justify-between h-18 lg:h-20">
+          {/* Wordmark */}
+          <Link href="/" className="flex flex-col leading-none py-2">
+            <span className="label-caps text-bronze text-[13px] whitespace-nowrap">
+              Dra. Maíra Tavares
+            </span>
+            <span className="mt-1.5 text-[10px] tracking-[0.28em] uppercase text-stone font-medium">
+              Oncologia Clínica
+            </span>
           </Link>
 
-          {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-1">
-            {NAV_ITEMS.map((item) => {
-              const isActive =
-                pathname === item.href ||
-                (item.href !== "/" && pathname.startsWith(item.href));
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`relative px-4 py-2 text-sm font-medium tracking-wide transition-colors duration-300 rounded-full ${
-                    isActive
-                      ? "text-sage-dark bg-sage/8"
-                      : "text-charcoal-light hover:text-sage-dark hover:bg-sage/5"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
-
-          {/* CTA Desktop */}
-          <Link
-            href="/contato"
-            className="hidden lg:inline-flex items-center gap-2 px-6 py-2.5 bg-sage text-white text-sm font-medium rounded-full hover:bg-sage-dark transition-colors duration-300 shadow-[0_2px_12px_rgba(91,123,106,0.25)]"
-          >
-            Agende sua Consulta
-          </Link>
-
-          {/* Mobile Toggle */}
-          <button
-            onClick={() => setMobileOpen(!mobileOpen)}
-            className="lg:hidden p-2 text-charcoal"
-            aria-label="Menu"
-          >
-            {mobileOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Menu */}
-      <div
-        className={`lg:hidden overflow-hidden transition-all duration-400 ${
-          mobileOpen ? "max-h-[400px] opacity-100" : "max-h-0 opacity-0"
-        }`}
-      >
-        <nav className="bg-white/98 backdrop-blur-lg border-t border-cream-dark px-6 pb-6 pt-2">
-          {NAV_ITEMS.map((item) => {
-            const isActive =
-              pathname === item.href ||
-              (item.href !== "/" && pathname.startsWith(item.href));
-            return (
+          {/* Desktop nav */}
+          <nav className="hidden xl:flex items-center gap-6 2xl:gap-8">
+            {NAV_ITEMS.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`block py-3 text-base font-medium border-b border-cream-dark/50 transition-colors ${
-                  isActive ? "text-sage-dark" : "text-charcoal-light"
+                className={`label-caps text-[11px] whitespace-nowrap transition-colors duration-300 ${
+                  isActive(item.href)
+                    ? "text-bronze"
+                    : "text-stone hover:text-bronze"
                 }`}
               >
                 {item.label}
               </Link>
-            );
-          })}
-          <Link
-            href="/contato"
-            className="mt-4 block text-center px-6 py-3 bg-sage text-white rounded-full font-medium"
+            ))}
+          </nav>
+
+          {/* CTA desktop */}
+          <a
+            href={CONTACT.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden xl:inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-bronze-metallic text-on-bronze label-caps text-[11px] whitespace-nowrap metallic-shadow hover:bg-bronze-soft active:scale-95 transition-all duration-300"
           >
-            Agende sua Consulta
-          </Link>
-        </nav>
+            Agendar Consulta
+          </a>
+
+          {/* Mobile toggle */}
+          <button
+            onClick={() => setMobileOpen(true)}
+            className="xl:hidden p-2 -mr-2 text-bronze active:scale-95 transition-transform"
+            aria-label="Abrir menu"
+          >
+            <Menu size={24} strokeWidth={1.5} />
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile drawer */}
+      <div
+        className={`xl:hidden fixed inset-0 z-[70] ${
+          mobileOpen ? "" : "pointer-events-none"
+        }`}
+        aria-hidden={!mobileOpen}
+      >
+        <div
+          className={`absolute inset-0 bg-graphite/25 transition-opacity duration-500 ${
+            mobileOpen ? "opacity-100" : "opacity-0"
+          }`}
+          onClick={() => setMobileOpen(false)}
+        />
+        <div
+          className={`absolute inset-y-0 left-0 w-[85%] max-w-xs bg-surface shadow-2xl flex flex-col p-8 transition-transform duration-500 ease-in-out ${
+            mobileOpen ? "translate-x-0" : "-translate-x-full"
+          }`}
+        >
+          <div className="flex justify-between items-center mb-10">
+            <span className="label-caps text-bronze">Menu</span>
+            <button
+              onClick={() => setMobileOpen(false)}
+              className="p-1 text-stone active:scale-95 transition-transform"
+              aria-label="Fechar menu"
+            >
+              <X size={22} strokeWidth={1.5} />
+            </button>
+          </div>
+
+          <nav className="flex flex-col gap-2">
+            {NAV_ITEMS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`label-caps text-[11px] rounded-lg px-4 py-4 transition-colors ${
+                  isActive(item.href)
+                    ? "text-bronze bg-bronze-tint/40"
+                    : "text-stone hover:bg-container"
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
+          <a
+            href={CONTACT.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-8 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full bg-bronze-metallic text-on-bronze label-caps text-[11px] metallic-shadow active:scale-95 transition-all"
+          >
+            <MessageCircle size={14} strokeWidth={1.5} />
+            Agendar Consulta
+          </a>
+
+          <div className="mt-auto pt-8 border-t border-outline-soft/40">
+            <p className="text-[10px] tracking-[0.15em] text-stone">
+              {CONTACT.crm} · {CONTACT.rqe}
+            </p>
+          </div>
+        </div>
       </div>
     </header>
   );

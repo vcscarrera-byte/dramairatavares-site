@@ -19,18 +19,24 @@ export const LOCATIONS = [
     detail: "Ed. Millenium Empresarial",
     address: "Av. Prof. Magalhães Neto, 1450",
     city: "Salvador / BA",
+    mapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=Oncologia%20D%27Or%20Pituba%2C%20Av.%20Prof.%20Magalh%C3%A3es%20Neto%2C%201450%2C%20Salvador",
   },
   {
     name: "Oncologia D'Or Canela / CEHON",
     detail: "",
     address: "Av. Araújo Pinho, 439 - Canela",
     city: "Salvador / BA",
+    mapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=CEHON%20Av.%20Ara%C3%BAjo%20Pinho%20439%20Canela%20Salvador",
   },
   {
     name: "Oncologia D'Or Hospital Aliança",
     detail: "",
     address: "Av. Juracy Magalhães Jr, 2096",
     city: "Salvador / BA",
+    mapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=Hospital%20Alian%C3%A7a%20Av.%20Juracy%20Magalh%C3%A3es%20Jr%202096%20Salvador",
   },
 ];
 
