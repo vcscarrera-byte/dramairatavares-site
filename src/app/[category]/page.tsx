@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, MessageCircle } from "lucide-react";
 import {
@@ -62,8 +63,20 @@ export default async function CategoryHub({ params }: Props) {
               <Link
                 key={article.slug}
                 href={articleUrl(article)}
-                className="group bg-container-low rounded-3xl p-8 flex flex-col gap-3 hover:bg-container transition-colors duration-300"
+                className="group bg-container-low rounded-3xl overflow-hidden flex flex-col hover:bg-container transition-colors duration-300"
               >
+                {article.image && (
+                  <div className="relative aspect-[16/9]">
+                    <Image
+                      src={article.image.src}
+                      alt={article.image.alt}
+                      fill
+                      sizes="(min-width: 1024px) 560px, 100vw"
+                      className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                    />
+                  </div>
+                )}
+                <span className="flex flex-col gap-3 p-8 flex-1">
                 <span className="label-caps text-[9px] text-bronze-mid">
                   {article.hero.overline}
                 </span>
@@ -75,6 +88,7 @@ export default async function CategoryHub({ params }: Props) {
                 </span>
                 <span className="mt-auto pt-2 inline-flex items-center gap-2 label-caps text-[10px] text-bronze-mid group-hover:gap-3.5 transition-all duration-300">
                   Ler o guia <ArrowRight size={12} strokeWidth={1.5} />
+                </span>
                 </span>
               </Link>
             ))}

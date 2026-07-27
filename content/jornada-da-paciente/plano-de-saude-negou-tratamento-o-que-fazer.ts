@@ -29,6 +29,11 @@ export const planoDeSaudeNegouTratamentoOQueFazer = {
   },
   keyAnswer:
     "A negativa do plano de saúde pode ser contestada, e muitas vezes é revertida. O primeiro passo é exigir a recusa por escrito, com justificativa. Depois, registre reclamação na operadora e na ANS, e peça à oncologista um relatório detalhado que fundamente a indicação. A via judicial e o SUS são caminhos reais em paralelo.",
+  image: {
+    src: "/images/artigos/plano-de-saude-negou-tratamento-o-que-fazer.jpg",
+    alt: "Mulher concentrada fala ao telefone enquanto revisa documentos em ambiente iluminado",
+    og: "/images/og/plano-de-saude-negou-tratamento-o-que-fazer.jpg",
+  },
   sections: [
     {
       id: "negativa-nao-e-o-fim",

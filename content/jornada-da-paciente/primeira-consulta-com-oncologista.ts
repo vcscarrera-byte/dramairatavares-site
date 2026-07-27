@@ -29,6 +29,11 @@ export const primeiraConsultaComOncologista = {
   },
   keyAnswer:
     "Para a primeira consulta com oncologista, leve todos os exames de imagem com laudos e imagens, o resultado da biópsia — incluindo as lâminas e os blocos de parafina, que o laboratório empresta — e a lista de medicamentos em uso. Leve também um acompanhante e perguntas escritas: a consulta serve para transformar o diagnóstico em um plano de tratamento concreto.",
+  image: {
+    src: "/images/artigos/primeira-consulta-com-oncologista.jpg",
+    alt: "Médica cumprimenta paciente sorridente com aperto de mãos em consultório claro",
+    og: "/images/og/primeira-consulta-com-oncologista.jpg",
+  },
   sections: [
     {
       id: "o-que-levar",

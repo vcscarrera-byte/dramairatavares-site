@@ -30,6 +30,11 @@ export const hormonioterapiaNoCancerDeMama = {
   },
   keyAnswer:
     "A hormonioterapia é o tratamento indicado quando o tumor de mama tem receptores hormonais positivos: ela bloqueia ou reduz o estrogênio, que funciona como combustível para essas células. Não é quimioterapia e tem efeitos diferentes. É usada em geral por cinco a dez anos, e o benefício depende de manter o uso todos os dias.",
+  image: {
+    src: "/images/artigos/hormonioterapia-no-cancer-de-mama.jpg",
+    alt: "Mulher negra de roupão vive manhã tranquila na cozinha em tons claros",
+    og: "/images/og/hormonioterapia-no-cancer-de-mama.jpg",
+  },
   sections: [
     {
       id: "como-funciona",

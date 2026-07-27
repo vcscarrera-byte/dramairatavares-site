@@ -29,6 +29,11 @@ export const segundaOpiniaoOncologicaQuandoEComoPedir = {
   },
   keyAnswer:
     "Pedir uma segunda opinião oncológica é um direito da paciente e prática comum e bem-vista entre oncologistas, não uma ofensa ao médico atual. Ela faz mais sentido diante de diagnóstico raro ou incerto, decisão de grande porte ou condutas divergentes. Leve todos os laudos, as imagens e as lâminas da biópsia; a revisão do material às vezes muda o diagnóstico.",
+  image: {
+    src: "/images/artigos/segunda-opiniao-oncologica-quando-e-como-pedir.jpg",
+    alt: "Duas mulheres conversam com atenção sentadas em sofás sob luz natural",
+    og: "/images/og/segunda-opiniao-oncologica-quando-e-como-pedir.jpg",
+  },
   sections: [
     {
       id: "direito-da-paciente",

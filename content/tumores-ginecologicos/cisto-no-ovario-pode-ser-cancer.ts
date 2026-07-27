@@ -30,6 +30,11 @@ export const cistoNoOvarioPodeSerCancer = {
   },
   keyAnswer:
     "A maioria dos cistos de ovário é benigna, sobretudo antes da menopausa, quando cistos funcionais aparecem e desaparecem com o ciclo. Cisto simples, de conteúdo líquido e parede fina, costuma apenas ser reavaliado por ultrassom após alguns ciclos. Componente sólido, septos grossos, vascularização ou cisto novo após a menopausa pedem avaliação especializada.",
+  image: {
+    src: "/images/artigos/cisto-no-ovario-pode-ser-cancer.jpg",
+    alt: "Mulher de olhos fechados respira aliviada com a mão no peito, em tons quentes",
+    og: "/images/og/cisto-no-ovario-pode-ser-cancer.jpg",
+  },
   sections: [
     {
       id: "cistos-sao-comuns",

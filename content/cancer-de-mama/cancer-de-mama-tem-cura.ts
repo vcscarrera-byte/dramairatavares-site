@@ -29,6 +29,11 @@ export const cancerDeMamaTemCura = {
   },
   keyAnswer:
     "Sim, o câncer de mama frequentemente é curável, sobretudo quando diagnosticado em fase inicial — nesses casos, o tratamento tem intenção curativa. A resposta depende do estágio ao diagnóstico, do subtipo do tumor e da resposta ao tratamento. Na doença metastática, o objetivo costuma ser o controle prolongado com qualidade de vida. Estatísticas descrevem grupos, não predizem um caso individual.",
+  image: {
+    src: "/images/artigos/cancer-de-mama-tem-cura.jpg",
+    alt: "Mulher de cabelos cacheados, de costas, contempla o mar sob luz dourada",
+    og: "/images/og/cancer-de-mama-tem-cura.jpg",
+  },
   sections: [
     {
       id: "sim-frequentemente-curavel",

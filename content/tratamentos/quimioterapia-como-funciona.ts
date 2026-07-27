@@ -30,6 +30,11 @@ export const quimioterapiaComoFunciona = {
   },
   keyAnswer:
     "A quimioterapia usa medicamentos que agem sobre células que se multiplicam rapidamente: atinge o tumor e também tecidos normais de renovação rápida, como raiz do cabelo, mucosas e medula óssea — daí os efeitos colaterais. É aplicada em ciclos, com intervalos de recuperação, por via endovenosa ou oral. Febre de 38°C ou mais durante o tratamento é urgência: procure o pronto-socorro.",
+  image: {
+    src: "/images/artigos/quimioterapia-como-funciona.jpg",
+    alt: "Mulher de lenço na cabeça toma café serena junto à janela com planta",
+    og: "/images/og/quimioterapia-como-funciona.jpg",
+  },
   sections: [
     {
       id: "como-a-quimioterapia-age",

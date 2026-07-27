@@ -29,6 +29,11 @@ export const recebiODiagnosticoDeCancerDeMamaPrimeirosPassos = {
   },
   keyAnswer:
     "O primeiro passo após o diagnóstico de câncer de mama é organizar, não correr: dias a poucas semanas para reunir exames e agendar a consulta, em geral, não mudam o resultado. Reúna o laudo da biópsia, as lâminas ou blocos e os exames de imagem, e agende avaliação com oncologista. Se deseja engravidar, leve o tema já à primeira consulta.",
+  image: {
+    src: "/images/artigos/recebi-o-diagnostico-de-cancer-de-mama-primeiros-passos.jpg",
+    alt: "Mulher organiza documentos com calma na sala de estar em tons quentes",
+    og: "/images/og/recebi-o-diagnostico-de-cancer-de-mama-primeiros-passos.jpg",
+  },
   sections: [
     {
       id: "tempo-para-organizar",

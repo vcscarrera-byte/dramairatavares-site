@@ -30,6 +30,11 @@ export const imunoterapiaComoFunciona = {
   },
   keyAnswer:
     "A imunoterapia não ataca o tumor diretamente: ela libera os freios que o câncer impõe ao sistema de defesa, para que as próprias células de defesa reconheçam e combatam o tumor. É aplicada em infusões, muitas vezes junto da quimioterapia, e a indicação depende do tipo e do estágio do tumor — e, em várias situações, também de exames feitos no material da biópsia, como o PD-L1.",
+  image: {
+    src: "/images/artigos/imunoterapia-como-funciona.jpg",
+    alt: "Mulher envolta em manta caminha por campo dourado ao amanhecer, sorrindo por cima do ombro",
+    og: "/images/og/imunoterapia-como-funciona.jpg",
+  },
   sections: [
     {
       id: "como-a-imunoterapia-age",

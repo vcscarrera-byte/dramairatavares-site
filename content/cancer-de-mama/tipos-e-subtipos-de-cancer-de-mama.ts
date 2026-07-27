@@ -31,6 +31,11 @@ export const tiposESubtiposDeCancerDeMama = {
   },
   keyAnswer:
     "Câncer de mama não é uma doença única. O laudo da biópsia com imuno-histoquímica define o subtipo a partir de três resultados: receptores hormonais (RE e RP), HER2 e, quando os três são negativos, triplo-negativo. É esse conjunto, somado ao estágio, que determina se o tratamento inclui hormonioterapia, terapia anti-HER2, quimioterapia ou imunoterapia.",
+  image: {
+    src: "/images/artigos/tipos-e-subtipos-de-cancer-de-mama.jpg",
+    alt: "Mãos de mulher em cardigã caramelo seguram documento impresso para leitura atenta",
+    og: "/images/og/tipos-e-subtipos-de-cancer-de-mama.jpg",
+  },
   sections: [
     {
       id: "nao-e-uma-doenca-so",

@@ -29,6 +29,11 @@ export const preservacaoDaFertilidadeAntesDoTratamento = {
   },
   keyAnswer:
     "As principais formas de preservar a fertilidade — congelamento de óvulos ou de embriões — só podem ser feitas antes do primeiro ciclo de quimioterapia, porque o tratamento pode reduzir a reserva dos ovários. Por isso as diretrizes internacionais recomendam levantar o tema já na primeira consulta, ainda no planejamento, e não depois que o tratamento começou.",
+  image: {
+    src: "/images/artigos/preservacao-da-fertilidade-antes-do-tratamento.jpg",
+    alt: "Mulher jovem sorri junto à janela com luz dourada atravessando a cortina",
+    og: "/images/og/preservacao-da-fertilidade-antes-do-tratamento.jpg",
+  },
   sections: [
     {
       id: "por-que-antes",

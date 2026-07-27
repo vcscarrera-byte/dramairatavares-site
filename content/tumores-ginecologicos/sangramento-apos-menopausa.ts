@@ -30,6 +30,11 @@ export const sangramentoAposMenopausa = {
   },
   keyAnswer:
     "Todo sangramento vaginal após a menopausa merece investigação médica, mesmo quando é pouco ou acontece uma única vez. Nunca é considerado normal, embora na maioria das mulheres a causa seja benigna, sendo a atrofia do endométrio e da vagina a mais comum. A investigação existe para excluir o câncer de endométrio, cujo sinal mais frequente é exatamente esse sangramento.",
+  image: {
+    src: "/images/artigos/sangramento-apos-menopausa.jpg",
+    alt: "Mulher madura de perfil, serena, com a mão no peito sob a luz dourada do pôr do sol",
+    og: "/images/og/sangramento-apos-menopausa.jpg",
+  },
   sections: [
     {
       id: "nunca-e-normal",

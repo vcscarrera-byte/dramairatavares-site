@@ -30,6 +30,11 @@ export const hpvECancerDoColoDoUtero = {
   },
   keyAnswer:
     "O HPV é a infecção sexualmente transmissível mais comum que existe, e ter o vírus não é ter câncer: na maioria das mulheres o próprio organismo elimina a infecção, geralmente em um a dois anos. O câncer do colo do útero surge quando tipos de alto risco persistem por muitos anos. Vacina e rastreamento interrompem esse caminho.",
+  image: {
+    src: "/images/artigos/hpv-e-cancer-do-colo-do-utero.jpg",
+    alt: "Jovem sorri tranquila ao ar livre, iluminada pela luz dourada do fim de tarde",
+    og: "/images/og/hpv-e-cancer-do-colo-do-utero.jpg",
+  },
   sections: [
     {
       id: "hpv-nao-e-cancer",

@@ -29,6 +29,11 @@ export const noduloNaMamaQuandoSePreocupar = {
   },
   keyAnswer:
     "A maioria dos nódulos de mama é benigna — cistos e fibroadenomas são as causas mais comuns. Ainda assim, todo nódulo novo merece avaliação médica em dias a semanas, não em meses. Nódulo endurecido, fixo, indolor, com alteração da pele ou do mamilo, ou surgido após a menopausa, exige investigação com exame de imagem; o diagnóstico definitivo, quando indicado, vem pela biópsia.",
+  image: {
+    src: "/images/artigos/nodulo-na-mama-quando-se-preocupar.jpg",
+    alt: "Mulher serena olha pela janela em retrato próximo com luz natural suave",
+    og: "/images/og/nodulo-na-mama-quando-se-preocupar.jpg",
+  },
   sections: [
     {
       id: "maioria-benigna",

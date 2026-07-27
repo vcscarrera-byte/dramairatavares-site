@@ -62,5 +62,15 @@ Cota ~10 URLs/dia em "Inspeção de URL → Solicitar indexação". Priorizar: h
 | /jornada-da-paciente/segunda-opiniao-oncologica-quando-e-como-pedir | ⬜ pendente |
 | /jornada-da-paciente/plano-de-saude-negou-tratamento-o-que-fazer | ⬜ pendente |
 | /jornada-da-paciente/preservacao-da-fertilidade-antes-do-tratamento | ⬜ pendente |
+| /cancer-de-mama/mamografia-quando-comecar-e-com-que-frequencia | ⬜ pendente |
+| /cancer-de-mama/cancer-de-mama-hereditario-brca-e-teste-genetico | ⬜ pendente |
+| /cancer-de-mama/cancer-de-mama-na-mulher-jovem | ⬜ pendente |
+| /tumores-ginecologicos/papanicolau-alterado-o-que-significa | ⬜ pendente |
+| /tumores-ginecologicos/mioma-no-utero-pode-virar-cancer | ⬜ pendente |
+| /tratamentos/radioterapia-como-funciona | ⬜ pendente |
+| /tratamentos/terapia-alvo-e-anticorpos-como-funcionam | ⬜ pendente |
+| /jornada-da-paciente/marcadores-tumorais-o-que-significam | ⬜ pendente |
+| /jornada-da-paciente/nutricao-durante-o-tratamento-oncologico | ⬜ pendente |
+| /jornada-da-paciente/direitos-da-paciente-com-cancer | ⬜ pendente |
 
 Legenda: ✅ solicitada · 🔵 indexada · ⬜ pendente

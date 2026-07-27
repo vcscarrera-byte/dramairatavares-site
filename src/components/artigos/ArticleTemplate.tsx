@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, MessageCircle, Phone } from "lucide-react";
 import type { Article } from "@content/types";
 import { getCategory, relatedArticles, articleUrl } from "@/lib/content";
@@ -240,6 +241,24 @@ export function ArticleTemplate({ article }: { article: Article }) {
           </div>
         </div>
       </section>
+
+      {/* IMAGEM DE ABERTURA */}
+      {article.image && (
+        <section className="pb-12">
+          <div className="mx-auto max-w-[1200px] px-5 lg:px-16">
+            <div className="max-w-3xl relative aspect-[16/9] rounded-3xl overflow-hidden metallic-shadow">
+              <Image
+                src={article.image.src}
+                alt={article.image.alt}
+                fill
+                priority
+                sizes="(min-width: 1024px) 768px, 100vw"
+                className="object-cover"
+              />
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* CORPO */}
       {firstBlock.map((section, i) => (
