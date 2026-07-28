@@ -9,7 +9,8 @@ export type CategoryId =
   | "cancer-de-mama"
   | "tumores-ginecologicos"
   | "tratamentos"
-  | "jornada-da-paciente";
+  | "jornada-da-paciente"
+  | "medicina-integrativa";
 
 export type Category = {
   id: CategoryId;

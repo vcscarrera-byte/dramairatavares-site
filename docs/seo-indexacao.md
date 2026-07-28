@@ -72,5 +72,16 @@ Cota ~10 URLs/dia em "Inspeção de URL → Solicitar indexação". Priorizar: h
 | /jornada-da-paciente/marcadores-tumorais-o-que-significam | ⬜ pendente |
 | /jornada-da-paciente/nutricao-durante-o-tratamento-oncologico | ⬜ pendente |
 | /jornada-da-paciente/direitos-da-paciente-com-cancer | ⬜ pendente |
+| /medicina-integrativa | ⬜ pendente |
+| /medicina-integrativa/medicina-integrativa-o-que-e | ⬜ pendente |
+| /medicina-integrativa/atividade-fisica-durante-o-tratamento | ⬜ pendente |
+| /medicina-integrativa/atividade-fisica-apos-o-cancer-de-mama | ⬜ pendente |
+| /medicina-integrativa/alimentacao-e-prevencao-do-cancer | ⬜ pendente |
+| /medicina-integrativa/soja-e-cancer-de-mama | ⬜ pendente |
+| /medicina-integrativa/acupuntura-yoga-e-praticas-mente-corpo | ⬜ pendente |
+| /medicina-integrativa/suplementos-e-vitaminas-no-cancer | ⬜ pendente |
+| /medicina-integrativa/peso-corporal-e-cancer-de-mama | ⬜ pendente |
+| /medicina-integrativa/sono-durante-o-tratamento-oncologico | ⬜ pendente |
+| /medicina-integrativa/dieta-cetogenica-e-jejum-no-cancer | ⬜ pendente |
 
 Legenda: ✅ solicitada · 🔵 indexada · ⬜ pendente

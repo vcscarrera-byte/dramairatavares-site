@@ -3,6 +3,7 @@ import { CANCER_DE_MAMA_ARTICLES } from "./cancer-de-mama";
 import { TUMORES_GINECOLOGICOS_ARTICLES } from "./tumores-ginecologicos";
 import { TRATAMENTOS_ARTICLES } from "./tratamentos";
 import { JORNADA_DA_PACIENTE_ARTICLES } from "./jornada-da-paciente";
+import { MEDICINA_INTEGRATIVA_ARTICLES } from "./medicina-integrativa";
 
 /**
  * Todo artigo precisa estar no index.ts da sua categoria para aparecer no
@@ -14,4 +15,5 @@ export const ALL_ARTICLES: Article[] = [
   ...TUMORES_GINECOLOGICOS_ARTICLES,
   ...TRATAMENTOS_ARTICLES,
   ...JORNADA_DA_PACIENTE_ARTICLES,
+  ...MEDICINA_INTEGRATIVA_ARTICLES,
 ];

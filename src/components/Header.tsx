@@ -22,6 +22,7 @@ const ARTICLE_PREFIXES = [
   "/tumores-ginecologicos",
   "/tratamentos",
   "/jornada-da-paciente",
+  "/medicina-integrativa",
 ];
 
 export default function Header() {
